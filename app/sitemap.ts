@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { getCountries } from '@/lib/data'
 
-const BASE = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, '')
+const BASE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://worldpages.voryn.xyz').replace(/\/+$/, '')
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const homepage: MetadataRoute.Sitemap[number] = {
