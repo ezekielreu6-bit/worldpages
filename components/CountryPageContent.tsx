@@ -35,10 +35,10 @@ export function CountryPageContent({ country, locale = 'en' }: { country: Countr
         <section className="builders-section" id="builders" aria-labelledby="builders-title">
           <div className="builders-heading"><div><p className="eyebrow">{locale === 'fr' ? 'CRÉÉ ICI / PARTAGÉ PARTOUT' : 'MADE HERE / SHARED EVERYWHERE'}</p><h2 id="builders-title">{translation?.buildersTitle ?? `See what people are building from ${country.name}`}</h2></div><span className="builders-total">{products.length.toString().padStart(2, '0')} {locale === 'fr' ? 'RÉPERTORIÉS' : 'LISTED'}</span></div>
           {products.length ? <div className="builders-grid">{products.map((product) => <BuilderCard key={product.name} product={product} countryCode={country.code} />)}</div> : <div className="empty-state"><span aria-hidden="true">＋</span><p>{locale === 'fr' ? `Personne n’a encore répertorié d’outil au ${country.name}. Ajoutez le vôtre.` : `Nobody has listed a tool from ${country.name} yet. Add yours.`}</p></div>}
-          <a className="add-tool-link" href="https://github.com/world-pages/world-pages/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">{translation?.addTool ?? 'Add your tool'} <span aria-hidden="true">↗</span></a>
+          <a className="add-tool-link" href="https://github.com/ezekielreu6-bit/worldpages/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">{translation?.addTool ?? 'Add your tool'} <span aria-hidden="true">↗</span></a>
         </section>
       </article>
-      <footer className="site-footer" lang={locale}><a href="/">WORLD PAGES</a><span>{locale === 'fr' ? 'OUTILS INDÉPENDANTS, PARTOUT.' : 'INDEPENDENT TOOLS, EVERYWHERE.'}</span><a href="https://github.com/world-pages/world-pages/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">{locale === 'fr' ? 'CONTRIBUER ↗' : 'CONTRIBUTE ↗'}</a></footer>
+      <footer className="site-footer" lang={locale}><a href="/">WORLD PAGES</a><span>{locale === 'fr' ? 'OUTILS INDÉPENDANTS, PARTOUT.' : 'INDEPENDENT TOOLS, EVERYWHERE.'}</span><a href="https://github.com/ezekielreu6-bit/worldpages/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">{locale === 'fr' ? 'CONTRIBUER ↗' : 'CONTRIBUTE ↗'}</a></footer>
     </main>
   )
 }
