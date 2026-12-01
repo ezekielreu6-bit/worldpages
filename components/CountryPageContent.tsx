@@ -26,7 +26,7 @@ export function CountryPageContent({ country, locale = 'en' }: { country: Countr
     <main className="country-page" lang={locale} dir={textDirection} style={{ '--country-primary': country.theme.primary, '--country-secondary': country.theme.secondary, '--country-accent': country.theme.accent, '--country-font': country.theme.font } as CSSProperties}>
       <SiteHeader countries={countries} currentCode={country.code} />
       <article>
-        <div className="country-toolbar"><p className="eyebrow">{locale === 'fr' ? 'UN GUIDE POUR DÉCOUVRIR' : 'A FIELD GUIDE TO SOMEWHERE NEW'}</p>{Object.keys(translations).length > 0 && <LanguageToggle code={country.code} lang={locale} translations={Object.keys(translations)} />}</div>
+        <div className="country-toolbar"><p className="eyebrow">{locale === 'fr' ? 'UN GUIDE POUR DÉCOUVRIR' : 'A FIELD GUIDE TO SOMEWHERE NEW'}</p>{(country.languages.length > 1 || Object.keys(translations).length > 0) && <LanguageToggle code={country.code} lang={locale} languages={country.languages} translations={Object.keys(translations)} />}</div>
         <CountryHero country={country} headline={headline} subline={subline} locale={locale} />
         <div className="country-facts"><span>{country.code.toUpperCase()} — {country.name}</span><span>{country.languages.join(' · ')}</span><span>{locale === 'fr' ? 'Monnaie' : 'Currency'} / {country.currency}</span></div>
         <div className="story-sections">

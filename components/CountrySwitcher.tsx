@@ -106,19 +106,59 @@ export function DetectedCountryBanner({ country }: { country?: Country }) {
   )
 }
 
-export function LanguageToggle({ code, lang, translations }: { code: string; lang: string; translations: string[] }) {
-  const languages = ['en', ...translations.filter((translation) => translation !== 'en')]
+const languageDisplayNames = new Intl.DisplayNames(['en'], { type: 'language' })
+
+function normalizeLanguageName(value: string) {
+  return value.toLocaleLowerCase().replace(/[^a-z]/g, '')
+}
+
+function getLocaleNames(locale: string) {
+  return [locale, locale.split('-')[0]].map((value) => {
+    try {
+      return languageDisplayNames.of(value) ?? ''
+    } catch {
+      return ''
+    }
+  })
+}
+
+export function LanguageToggle({ code, lang, languages, translations }: { code: string; lang: string; languages: string[]; translations: string[] }) {
+  const matchedTranslations = new Set<string>()
+  const options: { label: string; locale?: string; comingSoonLanguage?: string }[] = [
+    { label: 'EN', locale: 'en' },
+    ...languages
+      .filter((language) => normalizeLanguageName(language) !== 'english')
+      .map((language) => {
+        const translatedLocale = translations.find((translation) =>
+          getLocaleNames(translation).some((name) => normalizeLanguageName(name) === normalizeLanguageName(language)),
+        )
+        if (translatedLocale) {
+          matchedTranslations.add(translatedLocale)
+          return { label: translatedLocale.toUpperCase(), locale: translatedLocale }
+        }
+        return { label: `${language} · Soon`, comingSoonLanguage: language }
+      }),
+    ...translations
+      .filter((translation) => translation !== 'en' && !matchedTranslations.has(translation))
+      .map((translation) => ({ label: translation.toUpperCase(), locale: translation })),
+  ]
+
   return (
-    <nav className="language-switcher" aria-label="Choose language">
-      {languages.map((language) => (
+    <nav className="language-switcher" aria-label="Translate this page">
+      <span className="language-switcher-label">Translate</span>
+      {options.map((option) => option.locale ? (
         <Link
           className="language-toggle"
-          href={language === 'en' ? `/${code}` : `/${code}/${language}`}
-          aria-current={lang === language ? 'page' : undefined}
-          key={language}
+          href={option.locale === 'en' ? `/${code}` : `/${code}/${option.locale}`}
+          aria-current={lang === option.locale ? 'page' : undefined}
+          key={option.locale}
         >
-          {language.toUpperCase()}
+          {option.label}
         </Link>
+      ) : (
+        <span className="language-toggle language-toggle-unavailable" aria-disabled="true" aria-label={`${option.comingSoonLanguage} translation coming soon`} key={option.comingSoonLanguage}>
+          {option.label}
+        </span>
       ))}
     </nav>
   )
