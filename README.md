@@ -2,7 +2,25 @@
 
 World Pages is an open directory of independent builders and the products they make. It has a searchable country directory, country-specific editorial pages, and a catalog of local products. Country pages use each country's own palette and content rather than a one-color template.
 
-Live site: [worldpages.voryn.xyz](https://worldpages.voryn.xyz).
+Live site: [worldpages.voryn.xyz](https://worldpages.voryn.xyz)
+
+
+
+![World Pages screenshot](./docs/screenshot.png)
+
+
+
+## Countries wanted
+
+World Pages has **3 of 195 countries** so far: Nigeria, the United States, and Canada.
+
+Your country not here? Add it:
+
+1. [Add a country page](#add-a-country-page) with one JSON file.
+2. [List what people build there](#add-a-product-or-service-listing) with one JSON file per product.
+3. Open a pull request.
+
+Every country starts with an empty builders section. Be the first to fill yours.
 
 ## Technology
 
@@ -21,7 +39,13 @@ Next.js generates `/sitemap.xml` from every valid JSON country file in `countrie
 ## Run the site locally
 
 1. Install [Node.js](https://nodejs.org/) and [pnpm](https://pnpm.io/installation).
-2. Clone or download the repository and open a terminal in its root folder.
+2. Clone the repository and open it:
+
+   ```sh
+   git clone https://github.com/<your-username>/world-pages.git
+   cd world-pages
+   ```
+
 3. Install dependencies and start the development server:
 
    ```sh
@@ -80,9 +104,10 @@ Country pages are generated from one JSON file in `countries/`. For example, Nig
 
 ## Add a product or service listing
 
-Each listing is one JSON file at `products/<country-code>/<slug>.json`. Use a lowercase, URL-safe filename such as `sendbyte.json`. A country directory is created if it does not already exist.
+Each listing is one JSON file at `products/<country-code>/<slug>.json`. Use a lowercase, URL-safe filename such as `sendbyte.json`.
 
-1. Create a file with this structure:
+1. Make sure the country already has a page. `countries/<code>.json` must exist, otherwise the listing won't appear anywhere. If it doesn't, [add the country first](#add-a-country-page).
+2. Create the listing file with this structure:
 
    ```json
    {
@@ -94,10 +119,10 @@ Each listing is one JSON file at `products/<country-code>/<slug>.json`. Use a lo
    }
    ```
 
-2. Use the official HTTPS homepage and confirm the owner or maintainer wants the product listed. Do not guess or substitute an unrelated URL. If a detail is unknown, verify it with the maintainer before adding it.
-3. Keep the tagline factual and concise. Choose a clear category (for example, Payments, Hosting, Email, or Developer tools) and a public handle when one is provided.
-4. Do not add a `logo` field or manually add a product logo to `public/`. Logos are fetched from product sites and cached during the build; failed fetches fall back to a letter avatar.
-5. Validate the JSON and review its country page. The product schema requires `name`, `url`, `tagline`, `category`, and `builderHandle`; URLs must use HTTPS (or the temporary `TODO` value while an official URL is being confirmed).
+3. Use the official HTTPS homepage and confirm the owner or maintainer wants the product listed. Do not guess or substitute an unrelated URL.
+4. Keep the tagline factual and concise. Choose a clear category (for example, Payments, Hosting, Email, or Developer tools) and a public handle when one is provided.
+5. Do not add a `logo` field or manually add a logo to `public/`. Logos are fetched from the product's site and cached during the build; failed fetches fall back to a letter avatar.
+6. Run `pnpm typecheck` and `pnpm build`, then review `/<code>`. The schema requires `name`, `url`, `tagline`, `category`, and `builderHandle`, and every `url` must start with `https://`.
 
 ## Add a country search or visual change
 
@@ -119,6 +144,9 @@ The searchable country control is in `components/CountrySwitcher.tsx`; its respo
 - `products/` — one JSON file per listed product or service
 - `lib/schema.ts` — Zod validation schemas
 - `scripts/fetch-logos.ts` — build-time product-logo cache
+- `docs/` — screenshots used in this README
 - `CONTRIBUTING.md` — concise contributor reference
+
+## License
 
 World Pages is released under the MIT License; see [LICENSE](./LICENSE).
