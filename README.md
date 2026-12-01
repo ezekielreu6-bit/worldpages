@@ -42,7 +42,7 @@ Next.js generates `/sitemap.xml` from every valid JSON country file in `countrie
 2. Clone the repository and open it:
 
    ```sh
-   git clone https://github.com/<your-username>/world-pages.git
+   git clone https://github.com/ezekielreu6-bit/worldpages.git
    cd world-pages
    ```
 
