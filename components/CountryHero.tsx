@@ -10,7 +10,7 @@ export function CountryHero({ country, headline, subline, locale }: { country: C
         <p className="hero-subline">{subline}</p>
         <div className="hero-meta"><span>{country.languages.join(' · ')}</span><span>{country.currency}</span></div>
       </div>
-      <div className="hero-stamp" aria-label={`${country.name} flag`}><span>{country.flag}</span><small>{country.name}</small></div>
+      <div className="hero-stamp" role="img" aria-label={`${country.name} country identifier`}><span aria-hidden="true">{country.code.toUpperCase()}</span><small>{country.name}</small></div>
       <div className="hero-index" aria-hidden="true">WORLD PAGES<br />No. {country.code.toUpperCase()}</div>
     </section>
   )
