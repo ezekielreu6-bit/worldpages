@@ -26,7 +26,7 @@ export function CountryPageContent({ country, locale = 'en' }: { country: Countr
       <article>
         <div className="country-toolbar"><p className="eyebrow">{locale === 'fr' ? 'UN GUIDE POUR DÉCOUVRIR' : 'A FIELD GUIDE TO SOMEWHERE NEW'}</p>{country.code === 'ca' && <LanguageToggle code={country.code} lang={locale} />}</div>
         <CountryHero country={country} headline={headline} subline={subline} locale={locale} />
-        <div className="country-facts"><span>{country.flag} {country.name}</span><span>{country.languages.join(' · ')}</span><span>{locale === 'fr' ? 'Monnaie' : 'Currency'} / {country.currency}</span></div>
+        <div className="country-facts"><span>{country.code.toUpperCase()} — {country.name}</span><span>{country.languages.join(' · ')}</span><span>{locale === 'fr' ? 'Monnaie' : 'Currency'} / {country.currency}</span></div>
         <div className="story-sections">
           {sectionIds.map((id, index) => <section className={`story-section story-${id}`} key={id}><div className="story-label"><span>0{index + 1}</span><p className="eyebrow">{sectionTitles[id]}</p></div><div className="story-copy">{copy[id].map((paragraph, itemIndex) => <p key={itemIndex}>{paragraph}</p>)}</div></section>)}
         </div>
