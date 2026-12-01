@@ -1,7 +1,7 @@
 {
   "name": "Sendbyte",
-  "url": "TODO",
-  "tagline": "An independent email sender. Add its official URL before listing.",
+  "url": "https://sendbyte.africa",
+  "tagline": "An independent email sender.",
   "category": "Email",
   "builderHandle": "@sendbyte"
 }
