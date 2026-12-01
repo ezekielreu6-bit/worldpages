@@ -1,0 +1,15 @@
+{
+  "code": "us",
+  "name": "United States",
+  "flag": "🇺🇸",
+  "languages": ["English"],
+  "currency": "$",
+  "theme": { "primary": "#244b83", "secondary": "#eff3f8", "accent": "#d64c48", "font": "Georgia, serif" },
+  "hero": { "headline": "Made of many beginnings.", "subline": "Meet the independent makers turning big ambition into useful things." },
+  "sections": {
+    "about": ["Across fifty states and countless communities, people in the United States are building tools for the problems they know best.", "This is a directory for independent work: small teams, clear ideas, and products with a point of view."],
+    "culture": ["A country shaped by many voices, places, and ways of seeing the world.", "From neighborhood studios to remote teams, experimentation is part of the maker story."],
+    "funFacts": ["The United States has 50 states and five major inhabited territories.", "Its national parks protect more than 85 million acres of land.", "The country spans six time zones across its states and territories."],
+    "localFlavor": ["Independent by nature. Ambitious by design.", "A cross-country snapshot of what people are making right now."]
+  }
+}

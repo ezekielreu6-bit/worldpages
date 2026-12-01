@@ -1,0 +1,28 @@
+{
+  "code": "ca",
+  "name": "Canada",
+  "flag": "🇨🇦",
+  "languages": ["English", "French"],
+  "currency": "CA$",
+  "theme": { "primary": "#bd3344", "secondary": "#fbf0ef", "accent": "#b7c8b7", "font": "Georgia, serif" },
+  "hero": { "headline": "Good things grow together.", "subline": "A little space for the thoughtful tools growing across Canada." },
+  "sections": {
+    "about": ["Canada stretches across six time zones and brings together makers from coastal cities, prairie towns, and northern communities.", "Explore independent products shaped by local experience and built to travel."],
+    "culture": ["English and French are the country's official languages, alongside the many languages and cultures of its communities.", "A spirit of collaboration makes room for different perspectives and a distinctly local kind of ingenuity."],
+    "funFacts": ["Canada has the world's longest coastline.", "The country is home to more than two million lakes.", "Its national parks and reserves protect ecosystems from coast to coast to coast."],
+    "localFlavor": ["Made with care, curiosity, and room for everyone at the table.", "From the Pacific to the Atlantic to the Arctic, ideas take root everywhere."]
+  },
+  "translations": {
+    "fr": {
+      "headline": "Les bonnes idées grandissent ensemble.",
+      "subline": "Un espace pour les outils ingénieux qui prennent racine partout au Canada.",
+      "about": ["Le Canada s'étend sur six fuseaux horaires et rassemble des créateurs des villes côtières, des Prairies et des communautés du Nord.", "Découvrez des produits indépendants, inspirés par leur milieu et conçus pour voyager."],
+      "culture": ["L'anglais et le français sont les langues officielles du pays, aux côtés des nombreuses langues et cultures de ses communautés.", "L'esprit de collaboration accueille des perspectives diverses et une ingéniosité bien d'ici."],
+      "funFacts": ["Le Canada possède le plus long littoral au monde.", "Le pays compte plus de deux millions de lacs.", "Ses parcs et réserves protègent des écosystèmes d'un océan à l'autre."],
+      "localFlavor": ["Des idées conçues avec soin, curiosité et ouverture.", "Du Pacifique à l'Atlantique jusqu'à l'Arctique, les idées prennent racine partout."],
+      "sectionTitles": { "about": "Un lieu pour commencer", "culture": "Faite de multiples voix", "funFacts": "Quelques faits à connaître", "localFlavor": "La touche locale" },
+      "buildersTitle": "Découvrez ce que les gens créent au Canada",
+      "addTool": "Ajouter votre outil"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "code": "ng",
+  "name": "Nigeria",
+  "flag": "🇳🇬",
+  "languages": ["English", "Hausa", "Yoruba", "Igbo"],
+  "currency": "₦",
+  "theme": { "primary": "#16734a", "secondary": "#f0f7f1", "accent": "#e4a34d", "font": "Georgia, serif" },
+  "hero": { "headline": "Big ideas, built from here.", "subline": "A home for the people shaping what comes next, one bold idea at a time." },
+  "sections": {
+    "about": ["Nigeria is a country of more than 200 million people, with a young, connected population and a restless spirit of invention.", "From Lagos to Abuja and beyond, builders are making practical tools for a world that moves fast."],
+    "culture": ["Many languages, sounds, and traditions meet here. Nigerian creativity travels far while staying rooted at home.", "Afrobeats, Nollywood, fashion, food, and technology all tell stories of a culture that keeps creating."],
+    "funFacts": ["Nigeria is Africa's most populous country.", "Lagos is one of the continent's largest technology and creative hubs.", "The country has more than 500 indigenous languages."],
+    "localFlavor": ["Built with resourcefulness, community, and a little bit of Lagos hustle.", "Made for the realities of here, and ready for everywhere."]
+  }
+}
