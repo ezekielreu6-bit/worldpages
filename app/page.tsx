@@ -26,7 +26,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
         <div className="section-heading"><div><p className="eyebrow">01 / THE DIRECTORY</p><h2 id="places-title">Choose a place</h2></div><span className="section-count">{countries.length.toString().padStart(2, '0')} COUNTRIES</span></div>
         <CountryGrid countries={countries} counts={counts} />
       </section>
-      <section className="manifesto"><span className="manifesto-mark" aria-hidden="true">✳</span><div><p className="eyebrow">BUILT IN THE OPEN</p><h2>Good work knows<br />no borders.</h2></div><p>World Pages is an open-source directory. Add your country, add your tool, and help the map grow.</p><Link href="https://github.com/world-pages/world-pages/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">How to contribute <span aria-hidden="true">↗</span></Link></section>
+      <section className="manifesto"><span className="manifesto-mark" aria-hidden="true">✳</span><div><p className="eyebrow">BUILT IN THE OPEN</p><h2>Good work knows<br />no borders.</h2></div><p>World Pages is an open-source directory. Add your country, add your tool, and help the map grow.</p><Link href="https://github.com/ezekielreu6-bit/worldpages/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">How to contribute <span aria-hidden="true">↗</span></Link></section>
       <footer className="site-footer"><Link href="/">WORLD PAGES</Link><span>INDEPENDENT TOOLS, EVERYWHERE.</span><span>OPEN SOURCE · MIT</span></footer>
     </main>
   )
