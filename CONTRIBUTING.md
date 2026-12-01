@@ -5,7 +5,7 @@ World Pages is a community-maintained directory of independent builders and the 
 ## Add a country
 
 1. Add `countries/<two-letter-code>.json` using the same fields as the existing country files: `code`, `name`, `flag`, `languages`, `currency`, `theme`, `hero`, and `sections` (`about`, `culture`, `funFacts`, `localFlavor`).
-2. For Canada-style translations, add a `translations` object with the language key and translated copy.
+2. For translated pages, add a `translations` object with a locale key and translated copy. For right-to-left languages such as Arabic, use the `ar` locale; the `/<code>/ar` page is generated automatically with right-to-left text direction.
 3. Validate the JSON with the Zod schema in `lib/schema.ts` and open a pull request.
 
 Adding a country file automatically adds it to the sitemap.

@@ -9,22 +9,24 @@ import { getCountries, getProducts } from '@/lib/data'
 const sectionIds = ['about', 'culture', 'funFacts', 'localFlavor'] as const
 const englishSectionTitles = { about: 'A place to begin', culture: 'Made of many voices', funFacts: 'A few things to know', localFlavor: 'The local feeling' }
 
-type Locale = 'en' | 'fr'
+type Locale = string
 
 export function CountryPageContent({ country, locale = 'en' }: { country: Country; locale?: Locale }) {
   const products = getProducts(country.code)
   const countries = getCountries()
-  const translation = locale === 'fr' ? country.translations?.fr : undefined
+  const translations = country.translations ?? {}
+  const translation = locale === 'en' ? undefined : translations[locale]
+  const textDirection = locale.toLowerCase().startsWith('ar') ? 'rtl' : 'ltr'
   const headline = translation?.headline ?? country.hero.headline
   const subline = translation?.subline ?? country.hero.subline
   const copy = translation ?? country.sections
   const sectionTitles = translation?.sectionTitles ?? englishSectionTitles
 
   return (
-    <main className="country-page" lang={locale} style={{ '--country-primary': country.theme.primary, '--country-secondary': country.theme.secondary, '--country-accent': country.theme.accent, '--country-font': country.theme.font } as CSSProperties}>
+    <main className="country-page" lang={locale} dir={textDirection} style={{ '--country-primary': country.theme.primary, '--country-secondary': country.theme.secondary, '--country-accent': country.theme.accent, '--country-font': country.theme.font } as CSSProperties}>
       <SiteHeader countries={countries} currentCode={country.code} />
       <article>
-        <div className="country-toolbar"><p className="eyebrow">{locale === 'fr' ? 'UN GUIDE POUR DÉCOUVRIR' : 'A FIELD GUIDE TO SOMEWHERE NEW'}</p>{country.code === 'ca' && <LanguageToggle code={country.code} lang={locale} />}</div>
+        <div className="country-toolbar"><p className="eyebrow">{locale === 'fr' ? 'UN GUIDE POUR DÉCOUVRIR' : 'A FIELD GUIDE TO SOMEWHERE NEW'}</p>{Object.keys(translations).length > 0 && <LanguageToggle code={country.code} lang={locale} translations={Object.keys(translations)} />}</div>
         <CountryHero country={country} headline={headline} subline={subline} locale={locale} />
         <div className="country-facts"><span>{country.code.toUpperCase()} — {country.name}</span><span>{country.languages.join(' · ')}</span><span>{locale === 'fr' ? 'Monnaie' : 'Currency'} / {country.currency}</span></div>
         <div className="story-sections">

@@ -106,8 +106,20 @@ export function DetectedCountryBanner({ country }: { country?: Country }) {
   )
 }
 
-export function LanguageToggle({ code, lang }: { code: string; lang: string }) {
-  const next = lang === 'fr' ? 'en' : 'fr'
-  const href = next === 'fr' ? `/${code}/fr` : `/${code}`
-  return <Link className="language-toggle" href={href} aria-label={next === 'fr' ? 'Afficher en français' : 'View in English'}>{next === 'fr' ? 'FR' : 'EN'}</Link>
+export function LanguageToggle({ code, lang, translations }: { code: string; lang: string; translations: string[] }) {
+  const languages = ['en', ...translations.filter((translation) => translation !== 'en')]
+  return (
+    <nav className="language-switcher" aria-label="Choose language">
+      {languages.map((language) => (
+        <Link
+          className="language-toggle"
+          href={language === 'en' ? `/${code}` : `/${code}/${language}`}
+          aria-current={lang === language ? 'page' : undefined}
+          key={language}
+        >
+          {language.toUpperCase()}
+        </Link>
+      ))}
+    </nav>
+  )
 }
