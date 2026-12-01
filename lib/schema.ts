@@ -40,7 +40,10 @@ export const CountrySchema = z.object({
 
 export const ProductSchema = z.object({
   name: z.string().min(1),
-  url: z.string().refine((value) => value === 'TODO' || (URL.canParse(value) && new URL(value).protocol === 'https:'), 'Use a public HTTPS URL or TODO'),
+  url: z.string().refine(
+    (value) => URL.canParse(value) && new URL(value).protocol === 'https:',
+    'Use a public HTTPS URL',
+  ),
   tagline: z.string().min(1),
   category: z.string().min(1),
   builderHandle: z.string().min(1),
