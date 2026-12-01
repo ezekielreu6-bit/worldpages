@@ -8,6 +8,8 @@ World Pages is a community-maintained directory of independent builders and the 
 2. For Canada-style translations, add a `translations` object with the language key and translated copy.
 3. Validate the JSON with the Zod schema in `lib/schema.ts` and open a pull request.
 
+Adding a country file automatically adds it to the sitemap.
+
 ## Add a tool
 
 Create `products/<country-code>/<slug>.json` with these fields:

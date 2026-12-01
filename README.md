@@ -2,6 +2,8 @@
 
 World Pages is an open directory of independent builders and the products they make. It has a searchable country directory, country-specific editorial pages, and a catalog of local products. Country pages use each country's own palette and content rather than a one-color template.
 
+Live site: [worldpages.voryn.xyz](https://worldpages.voryn.xyz).
+
 ## Technology
 
 - Next.js App Router and TypeScript
@@ -9,6 +11,12 @@ World Pages is an open directory of independent builders and the products they m
 - Country and product content stored as JSON and validated with Zod
 - Static country routes with page metadata
 - Optional Vercel edge country suggestions (visitors can always choose a country themselves)
+
+## Site URL, sitemap, and robots
+
+Set `NEXT_PUBLIC_SITE_URL` to the canonical site origin. The production value is `https://worldpages.voryn.xyz`; `.env.example` shows the expected format. If it is unset, sitemap and robots URLs use `http://localhost:3000`.
+
+Next.js generates `/sitemap.xml` from every valid JSON country file in `countries/`; adding another country file includes it automatically. The sitemap includes the homepage and country pages only, not product links, since product URLs point to external sites. Canada advertises English at `/ca` and French at `/ca?lang=fr`. `/robots.txt` allows all user agents on `/` and points crawlers to the generated sitemap.
 
 ## Run the site locally
 
